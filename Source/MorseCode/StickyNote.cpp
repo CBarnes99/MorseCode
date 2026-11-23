@@ -53,7 +53,7 @@ void AStickyNote::BeginPlay()
 {
     Super::BeginPlay();
 
-    playerController = UGameplayStatics::GetPlayerController(this, 0);
+    playerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
     if (!playerController)
     {
         UE_LOG(LogTemp, Error, TEXT("BeginPlay: PLAYER CONTROLLER NOT SET WITHIN - %s"), *GetName());

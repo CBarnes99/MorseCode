@@ -29,9 +29,6 @@ void ALight_MorseCodeActor::BeginPlay()
 	Super::BeginPlay();
 
 	morseCodeLight->SetVisibility(false);
-
-	//Testing morse code on begin play
-	//GetWorld()->GetTimerManager().SetTimer(startMorseCodeTimerHandle, this, &ALight_MorseCodeActor::StartMorseCode, 3.f, false);
 }
 
 void ALight_MorseCodeActor::MorseCodeOn(float duration, bool bIsDot)

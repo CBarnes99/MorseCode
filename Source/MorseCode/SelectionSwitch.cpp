@@ -116,20 +116,15 @@ ASelectionSwitch::ASelectionSwitch()
 void ASelectionSwitch::BeginPlay()
 {
 	Super::BeginPlay();
-
-	//bIsSwitchEnabled = false;
-	//SetLightMaterial("Red");
 	SetSwitchEnabledDisabled(false);
 
 	FOnTimelineVector switchProgressDelegate;
 	switchProgressDelegate.BindUFunction(this, FName("HandleSwitchProgress"));
 	switchTimelineComponent->AddInterpVector(switchMovementCurve, switchProgressDelegate);
-
 }
 
 void ASelectionSwitch::Interact(AActor* interactor)
 {
-
 	if (bIsSwitchEnabled == false)
 	{
 		UE_LOG(LogTemp, Display, TEXT("Interact: Switch - %s - Is Not Enabled!"), *GetName());
@@ -150,17 +145,6 @@ void ASelectionSwitch::Interact(AActor* interactor)
 		UE_LOG(LogTemp, Display, TEXT("Interact: SwitchToggledEvent is not bound within - %s"), *GetName());
 	}
 }
-
-//void ASelectionSwitch::SetButtonToDisabled()
-//{
-//	if (bIsEnabled)
-//	{
-//		bIsEnabled = false;
-//		UE_LOG(LogTemp, Warning, TEXT("SetButtonToDisabled: %s - Is Disabled"), *GetName());
-//		SetLightMaterial("Red");
-//		PlayAnimationAndSFX(false);
-//	}
-//}
 
 void ASelectionSwitch::SetSwitchEnabledDisabled(bool bSetSwitchEnabled)
 {

@@ -19,6 +19,7 @@ class II_Interactable
 	
 public:
 	
+	/** Interact function that needs to be implmenet if the player is to interact with it */
 	virtual void Interact(AActor* interactor) = 0;
 
 	//UFUNCTION(BlueprintNativeEvent, BlueprintCallable)

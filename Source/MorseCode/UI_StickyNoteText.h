@@ -12,6 +12,7 @@ class MORSECODE_API UUI_StickyNoteText : public UUserWidget
 	GENERATED_BODY()
 	
 public:
+	/** Text box that will display the player input */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (BindWidget))
 	UMultiLineEditableTextBox* noteTextBox;
 };

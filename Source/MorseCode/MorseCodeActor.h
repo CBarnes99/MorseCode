@@ -22,10 +22,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UAC_MorseCodeComponent* morseCodeComponent;
 
-	/** The current string that is being used for this actor */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	FString currentString;
-
 	/** Sets the encryption type and the string to decode within the morse code component */
 	UFUNCTION(BlueprintCallable)
 	void SetMorseCodeInformation(E_EncryptionTypes newEncryptionType, FString stringToDecode);
@@ -34,21 +30,23 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void StartStopMorseCode(bool bStartMorseCode);
 	
-	/** When the morse code light is on, do something */
+	/** When the morse code light is on, must be overriden for functionality */
 	UFUNCTION(BlueprintCallable)
 	virtual void MorseCodeOn(float duration, bool bIsDot);
 
-	/** When the morse code off is on, do something */
+	/** When the morse code off is on, must be overriden for functionality */
 	UFUNCTION(BlueprintCallable)
 	virtual void MorseCodeOff();
 
-	/** When the morse code has ended, do something */
+	/** When the morse code has ended, must be overriden for functionality */
 	UFUNCTION(BlueprintCallable)
 	virtual void MorseCodeEnded();
+
+	/** Gets the current string being used in the morse code component */
+	UFUNCTION(BlueprintCallable)
+	FString GetCurrentString();
 
 
 protected:
 	virtual void BeginPlay() override;
-
-	FTimerHandle startMorseCodeTimerHandle;
 };

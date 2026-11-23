@@ -19,13 +19,19 @@ public:
 
 protected:
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	/** The base mesh for this sticky note stack */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* stickyNoteStackMesh;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "PostIt")
+	/** Class of the sticky notes, used to spawn a sticky note */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	TSubclassOf<AStickyNote> stickyNoteClass;
 
-	UFUNCTION(BlueprintCallable, Category = "PostIt")
+	/** 
+		Spawns a new sticky note
+		@return The newly spawned sticky note
+	*/
+	UFUNCTION(BlueprintCallable)
 	AStickyNote* SpawnStickyNote();
 
 	virtual void BeginPlay() override;

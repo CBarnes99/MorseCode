@@ -26,10 +26,10 @@ FString UStickyNoteState::GetStateName()
 }
 void UStickyNoteState::StateAction1()
 {
-	playerCharacter->PlaceStickyNote();
+	playerCharacter->StartTyping();
 };
 
 void UStickyNoteState::StateAction2()
 {
-	playerCharacter->StartTyping();
+	playerCharacter->PlaceStickyNote();
 };

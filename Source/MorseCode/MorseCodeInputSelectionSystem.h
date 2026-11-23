@@ -56,12 +56,22 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void CheckIfMorseCodeSwitchesAreAvailable();
 
+	/**
+		Called from timer manager to call AmountOfMorseCodeAndKeyForTodayEvent
+		@param amount The amount of Morse Code for today, as an int
+		@param key The current key for today, as a FString
+	*/
 	UFUNCTION(BlueprintCallable)
 	void SetAmountOfMorseCodeAndKeyForToday(int amount, FString key);
 
+	/** 
+		Adds morse code information to the pool the checks if there is an available Morse Code Actor to send that information to
+		@param morseCodeData The information required for Morse Code, as a F_MorseCodeStringsAndEncryption&
+	*/
 	UFUNCTION(BlueprintCallable)
 	void AddMorseCodeInformationToPool(F_MorseCodeStringsAndEncryption& morseCodeData);
 
+	/** Turns off and disables all the Morse Code Actors */
 	UFUNCTION(BlueprintCallable)
 	void DisableAllMorseCodeActors();
 
@@ -77,18 +87,23 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MorseCode")
 	TArray<AMorseCodeActor*> morseCodeActorsArray;
 
+	/** The current morse code actor in use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MorseCode")
 	AMorseCodeActor* currentMorseCodeActor;
 
+	/** The current Selection Switch actor in use */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MorseCode")
 	ASelectionSwitch* currentSwitchActor;
 
+	/** A pool of avaliable morse code infromation, is used within CheckIfMorseCodeSwitchesAreAvailable */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "MorseCode")
 	TArray<F_MorseCodeStringsAndEncryption> morseCodeInformationPool;
 
+	/** Called at BeginPlay to get all the switches from the child actors and bind their delegates */
 	UFUNCTION(BlueprintCallable)
 	void AddSwitchesToArrayAndBindDelegates();
 
+	/** Gets all the morse code actors in the world and sets them in morseCodeActorsArray */
 	UFUNCTION(BlueprintCallable)
 	void SetAllMorseCodeActors();
 
@@ -96,6 +111,7 @@ protected:
 	UFUNCTION(BlueprintCallable)
 	void MorseCodeSignalAcceptOrReject(bool bAccept);
 
+	/** Disables the current morse code actor and selection switch in use */
 	UFUNCTION(BlueprintCallable)
 	void DisableCurrentMorseCodeActors();
 };

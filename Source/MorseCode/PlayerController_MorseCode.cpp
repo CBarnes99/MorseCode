@@ -81,7 +81,7 @@ void APlayerController_MorseCode::EnableMappingContext(bool bEnable)
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* enhancedInputSubSystem = GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
 		{
-			enhancedInputSubSystem->AddMappingContext(movementMappingContext, 0);
+			enhancedInputSubSystem->AddMappingContext(primaryMappingContext, 0);
 			SetShowMouseCursor(false);
 			SetPlayerLookAtRotation();
 		}
@@ -90,7 +90,7 @@ void APlayerController_MorseCode::EnableMappingContext(bool bEnable)
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* enhancedInputSubSystem = GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
 		{
-			enhancedInputSubSystem->RemoveMappingContext(movementMappingContext);
+			enhancedInputSubSystem->RemoveMappingContext(primaryMappingContext);
 			SetShowMouseCursor(true);
 		}
 	}	

@@ -51,6 +51,8 @@ void AGameMode_MorseCode::StartPlay()
 	}
 	AOR->OnAllMorseCodeFinishedEvent.BindUObject(this, &AGameMode_MorseCode::CallDayEnded);
 
+
+	//If not skipping tutorial, create tutorial widget. Else start game straight away
 	if (!bSkipTutorial)
 	{
 		if (!startTechDemoWidgetClass)
@@ -125,9 +127,9 @@ bool AGameMode_MorseCode::SetNewDayInformation()
 	return timeManager->SetNewDayInformation();
 }
 
-void AGameMode_MorseCode::CallToSetNewDayWithDelay()
+void AGameMode_MorseCode::CallToStartNewDayWithDelay()
 {
-	UE_LOG(LogTemp, Warning, TEXT("CallToSetNewDayWithDelay: Called with delay of %f seconds"), delayToStartNewDay);
+	UE_LOG(LogTemp, Warning, TEXT("CallToStartNewDayWithDelay: Called with delay of %f seconds"), delayToStartNewDay);
 	GetWorld()->GetTimerManager().SetTimer(DelayForNewDayTimerHandle, this, &AGameMode_MorseCode::SetNewDayMorseCodeInfo, delayToStartNewDay, false);
 }
 

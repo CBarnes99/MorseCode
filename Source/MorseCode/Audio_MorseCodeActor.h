@@ -15,13 +15,13 @@ class MORSECODE_API AAudio_MorseCodeActor : public AMorseCodeActor
 
 public:
 	
+	/** Audio Component responsible for the Dot SFX */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UAudioComponent* audioCompDot;
 
-
+	/** Audio Component responsible for the Dash SFX */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UAudioComponent* audioCompDash;
-
 
 	AAudio_MorseCodeActor();
 

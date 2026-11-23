@@ -13,6 +13,7 @@ enum class E_PlayerState : uint8
 	StickyNoteState UMETA(DisplayName = "Sticky Note State")
 };
 
+//Player states
 UCLASS(Abstract)
 class MORSECODE_API UPlayerStates : public UObject
 {
@@ -27,6 +28,7 @@ public:
 	virtual void StateAction2() PURE_VIRTUAL(UPlayerStates::StateAction2, );
 };
 
+//State for when the player is Interacting with the world
 UCLASS()
 class UInteractingState: public UPlayerStates
 {
@@ -38,6 +40,8 @@ public:
 	virtual void StateAction2() override;
 };
 
+
+//State for when the player is holding a sticky note
 UCLASS()
 class UStickyNoteState : public UPlayerStates
 {

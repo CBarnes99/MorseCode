@@ -22,7 +22,7 @@ public:
 
 	UAC_MorseCodeComponent();
 
-	//Delegate Signitures
+	/** Delegates that get bound to the MorseCodeActor the component is attached to */
 	FStartedMorseCodeSigniture StartedMorseCodeEvent;
 	FMorseCodeBlinkStartSigniture MorseCodeBlinkStartEvent;
 	FMorseCodeBlinkEndSigniture MorseCodeBlinkEndEvent;
@@ -50,6 +50,10 @@ public:
 	*/
 	UFUNCTION(BlueprintCallable)
 	void StopMorseCode(AActor* actorStoppingMorseCode);
+
+	/** Gets the current string being translated in morse code */
+	UFUNCTION(BlueprintCallable)
+	FString GetCurrentString();
 
 protected:
 

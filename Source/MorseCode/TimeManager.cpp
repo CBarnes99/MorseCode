@@ -143,6 +143,7 @@ void ATimeManager::ProgressTime()
 
 	bool bAddedMorseCode = false;
 
+	//Check to see if the current time matches on in the current days data table
 	for (int i = 0; i < allRowsOfCurrentDayHours.Num(); i++)
 	{
 		if (currentHour == allRowsOfCurrentDayHours[i] && currentMinute == allRowsOfCurrentDayMinutes[i])
@@ -154,6 +155,7 @@ void ATimeManager::ProgressTime()
 		}
 	}
 
+	//Check to see every 'minutesToCheckToAddMorseCode' in game minutes if theres an avalible morse code actor within inputSelectionSystem
 	if ((currentMinute % minutesToCheckToAddMorseCode == 0 || currentMinute == 0) && !bAddedMorseCode)
 	{
 		inputSelectionSystem->CheckIfMorseCodeSwitchesAreAvailable();

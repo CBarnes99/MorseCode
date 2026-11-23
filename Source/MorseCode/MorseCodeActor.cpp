@@ -19,9 +19,7 @@ void AMorseCodeActor::BeginPlay()
 void AMorseCodeActor::SetMorseCodeInformation(E_EncryptionTypes newEncryptionType, FString stringToDecode)
 {
 	UE_LOG(LogTemp, Display, TEXT("SetMorseCodeInformation: Setting Morse Code Info within - %s"), *this->GetName());
-	currentString = stringToDecode;
 	morseCodeComponent->SetEncryptionTypeAndString(newEncryptionType, stringToDecode);
-
 }
 
 void AMorseCodeActor::StartStopMorseCode(bool bStartMorseCode)
@@ -39,6 +37,11 @@ void AMorseCodeActor::StartStopMorseCode(bool bStartMorseCode)
 void AMorseCodeActor::MorseCodeEnded()
 {
 	UE_LOG(LogTemp, Display, TEXT("MorseCodeEnded: OVERRIDE FUNCTION within - %s"), *this->GetName());
+}
+
+FString AMorseCodeActor::GetCurrentString()
+{
+	return morseCodeComponent->GetCurrentString();
 }
 
 void AMorseCodeActor::MorseCodeOn(float duration, bool bIsDot)

@@ -43,7 +43,7 @@ void AStartButton::Interact(AActor* interactor)
 	}
 
 	SetButtonToDisabled();
-	gameMode->CallToSetNewDayWithDelay();
+	gameMode->CallToStartNewDayWithDelay();
 }
 
 

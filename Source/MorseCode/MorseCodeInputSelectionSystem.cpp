@@ -101,28 +101,28 @@ void AMorseCodeInputSelectionSystem::AddMorseCodeInformationToPool(F_MorseCodeSt
 	CheckIfMorseCodeSwitchesAreAvailable();
 }
 
-void AMorseCodeInputSelectionSystem::SwitchInteractedToggleMorseCode(ASelectionSwitch* buttonPressed)
+void AMorseCodeInputSelectionSystem::SwitchInteractedToggleMorseCode(ASelectionSwitch* switchToggled)
 {
 	for (AMorseCodeActor* morseCodeActor : morseCodeActorsArray)
 	{
-		if (morseCodeActor->uniqueActorTag == buttonPressed->morseCodeActorUniqueTag)
+		if (morseCodeActor->uniqueActorTag == switchToggled->morseCodeActorUniqueTag)
 		{
 			UE_LOG(LogTemp, Display, TEXT("SwitchInteractedToggleMorseCode: Correct Tag witin %s"), *morseCodeActor->GetName());
 			currentMorseCodeActor = morseCodeActor;
-			morseCodeActor->StartStopMorseCode(buttonPressed->bIsSwitchActive);
+			morseCodeActor->StartStopMorseCode(switchToggled->bIsSwitchActive);
 		}
-		else if (buttonPressed->bIsSwitchActive)
+		else if (switchToggled->bIsSwitchActive)
 		{
 			morseCodeActor->StartStopMorseCode(false);
 		}
 	}
 
-	if (buttonPressed->bIsSwitchActive)
+	if (switchToggled->bIsSwitchActive)
 	{
-		currentSwitchActor = buttonPressed;
+		currentSwitchActor = switchToggled;
 		for (ASelectionSwitch* selectionSwitch : switchArray)
 		{
-			if (selectionSwitch != buttonPressed && selectionSwitch->bIsSwitchActive)
+			if (selectionSwitch != switchToggled && selectionSwitch->bIsSwitchActive)
 			{
 				selectionSwitch->SetSwitchNotActive();
 			}
@@ -192,7 +192,7 @@ void AMorseCodeInputSelectionSystem::MorseCodeSignalAcceptOrReject(bool bAccept)
 		return;
 	}
 
-	OnAcceptOrRejectRecievedEvent.ExecuteIfBound(bAccept, currentMorseCodeActor->currentString);
+	OnAcceptOrRejectRecievedEvent.ExecuteIfBound(bAccept, currentMorseCodeActor->GetCurrentString());
 
 	DisableCurrentMorseCodeActors();
 }
